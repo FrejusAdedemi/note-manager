@@ -1,30 +1,47 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
   <title>Note Manager</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Latest compiled and minified CSS -->
-
   <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
   <link rel="stylesheet" href="css/style.css">
-
-  <!-- jQuery library -->
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-
-  <!-- Popper JS -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
-
-  <!-- Latest compiled JavaScript -->
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
-  <script src="js/app.js"></script>
-
 </head>
 <body>
+  <h1 class="text-center mb-4">Gestionnaire de Notes</h1>
 
   <div class="container">
-    
-  </div>
+    <div class="row">
+      <!-- Formulaire -->
+      <div class="col-md-5">
+        <div class="form-section">
+          <h6 id="form-title">Créer une note</h6>
+          <form id="note-form">
+            <div class="form-group">
+              <label for="note-title">Titre *</label>
+              <input type="text" class="form-control" id="note-title" placeholder="Entrez le titre de votre note">
+            </div>
+            <div class="form-group">
+              <label for="note-description">Description</label>
+              <textarea class="form-control" id="note-description" rows="4" placeholder="Ajoutez une description..."></textarea>
+            </div>
+            <button type="submit" id="submit-btn" class="btn btn-primary btn-block">Créer</button>
+            <div id="error-msg" class="error-msg" style="display: none;"></div>
+          </form>
+        </div>
+      </div>
 
+      <!-- Liste des notes -->
+      <div class="col-md-7" id="notes-list">
+        <h6>Mes notes</h6>
+        <div id="notes-container" class="row"></div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Scripts -->
+  <script src="storage/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/main.js"></script>
 </body>
 </html>
